@@ -139,6 +139,11 @@ jobs:
       - name: Claude review
         id: claude
         uses: anthropics/claude-code-action@v1
+        env:
+          # go.sum is not committed here (CI runs go mod tidy), so let go test
+          # add the missing checksums itself; without this it stops with
+          # "missing go.sum entry" and the review can't run the tests.
+          GOFLAGS: -mod=mod
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The workflow's own token, for Claude's inline comments (they come
