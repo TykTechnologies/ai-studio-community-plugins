@@ -2,7 +2,7 @@
 #
 # Claude reviews every PR, can run tests, posts inline comments, then writes
 # a verdict. A separate step submits the verdict as an APPROVE or
-# REQUEST_CHANGES review from our own GitHub App (tyk-ai-studio-reviewer),
+# REQUEST_CHANGES review from our own GitHub App (review-goober),
 # which is what counts toward the required approval.
 #
 # Each plugin is its own Go module and builds only inside an AI Studio
